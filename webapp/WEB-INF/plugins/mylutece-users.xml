@@ -24,7 +24,7 @@
             <feature-id>MYLUTECE_USERS_MANAGEMENT</feature-id>
             <feature-title>module.mylutece.users.adminFeature.myLuteceUsersManagement.name</feature-title>
             <feature-description>module.mylutece.users.adminFeature.myLuteceUsersManagement.description</feature-description>
-            <feature-level>0</feature-level>
+            <feature-level>2</feature-level>
             <feature-url>jsp/admin/plugins/mylutece/modules/users/ManageMyLuteceSearchUsers.jsp</feature-url>
             <feature-icon-url/>
       </admin-feature>

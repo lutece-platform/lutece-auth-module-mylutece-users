@@ -10,6 +10,15 @@
                   -
                 </p>
             </subsection>
+            <subsection name="Mise à jour vers 2.1.0">
+                <p>
+                    Le droit <code>MYLUTECE_USERS_MANAGEMENT</code> (gestion des comptes du front office) a désormais le niveau 2 (gestionnaire de site - webmestre) dans le descripteur du module, comme dans le script d'installation : la gestion des comptes du front office est une tâche fonctionnelle courante, qui peut être déléguée. Un module installé depuis le back office lui donnait le niveau 0 (administrateur technique).
+                </p>
+                <p>
+                    Aucun script de mise à jour ne modifie le niveau d'un droit existant : les sites installés par Liquibase gardent le niveau 2, les sites où le module a été installé depuis le back office gardent le niveau 0. Pour déléguer la fonctionnalité sur un tel site, modifier le niveau soi-même :
+                </p>
+                <pre>UPDATE core_admin_right SET level_right = 2 WHERE id_right = 'MYLUTECE_USERS_MANAGEMENT';</pre>
+            </subsection>
         </section>
     </body>
 </document>

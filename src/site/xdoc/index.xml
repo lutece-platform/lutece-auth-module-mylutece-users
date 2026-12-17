@@ -10,6 +10,15 @@
                     This module allows you to import and manage users by inheriting mylutece attributes and roles.
                 </p>
             </subsection>
+            <subsection name="Upgrade to 2.1.0">
+                <p>
+                    The right <code>MYLUTECE_USERS_MANAGEMENT</code> (management of the front office accounts) now has level 2 (site manager - webmaster) in the module descriptor, like in the installation script: managing the front office accounts is a routine functional task that can be delegated. A module installed from the back office gave it level 0 (technical administrator).
+                </p>
+                <p>
+                    No upgrade script changes the level of an existing right: the sites installed by Liquibase keep level 2, the sites where the module was installed from the back office keep level 0. To delegate the feature on such a site, set the level yourself:
+                </p>
+                <pre>UPDATE core_admin_right SET level_right = 2 WHERE id_right = 'MYLUTECE_USERS_MANAGEMENT';</pre>
+            </subsection>
         </section>
     </body>
 </document>
