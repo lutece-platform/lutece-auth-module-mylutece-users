@@ -33,7 +33,8 @@
  */
 package fr.paris.lutece.plugins.mylutece.modules.users.business;
 
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 import fr.paris.lutece.util.url.UrlItem;
 
@@ -48,6 +49,7 @@ import jakarta.servlet.http.HttpServletRequest;
  */
 public class MyLuteceUserFilter implements Serializable
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final long serialVersionUID = 1L;
 
     private static final String EQUAL = "=";
@@ -168,7 +170,7 @@ public class MyLuteceUserFilter implements Serializable
         }
         catch( UnsupportedEncodingException e )
         {
-            AppLogService.error( e.getMessage( ), e );
+            LOGGER.error( "The encoding of the property {} is not supported, the filter of the users is lost", PROPERTY_ENCODING_URL, e );
         }
     }
 
@@ -190,7 +192,7 @@ public class MyLuteceUserFilter implements Serializable
         }
         catch( UnsupportedEncodingException e )
         {
-            AppLogService.error( e.getMessage( ), e );
+            LOGGER.error( "The encoding of the property {} is not supported, the filter of the users is lost", PROPERTY_ENCODING_URL, e );
         }
         return sb.toString( );
     }
